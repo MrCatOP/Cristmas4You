@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#c91f36">
+    <title>Christmas4U</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- A primeira tela coleta os dados de entrada e também oferece acesso de leitura anônimo. -->
+    <section id="login-view" class="login-view">
+        <div class="login-card">
+            <a class="brand brand-login" href="#" aria-label="Christmas4U início">
+                <span class="brand-mark" aria-hidden="true">✦</span>
+                <span>Christmas<span class="brand-light">4U</span></span>
+            </a>
+            <p class="eyebrow">ACESSO</p>
+            <h1>Christmas4U</h1>
+            <p class="login-copy">Entre com seu nome e e-mail para continuar.</p>
+
+            <form id="login-form" class="form-stack">
+                <label for="login-name">Como podemos chamar você?</label>
+                <input id="login-name" name="name" type="text" maxlength="32" placeholder="Seu nome" autocomplete="name" required>
+                <label for="login-email">Seu e-mail</label>
+                <input id="login-email" name="email" type="email" placeholder="voce@email.com" autocomplete="email" required>
+                <p class="local-note">Demonstração local: seu perfil e suas publicações ficam somente neste navegador. Não use uma senha real.</p>
+                <label class="check-row">
+                    <input id="accept-terms" type="checkbox" required>
+                    <span>Li e aceito os <button type="button" class="text-button" data-document="terms">Termos de Uso</button> e a <button type="button" class="text-button" data-document="privacy">Política de Privacidade</button>.</span>
+                </label>
+                <button class="button button-primary button-wide" type="submit">Entrar na comunidade <span aria-hidden="true">→</span></button>
+                <button id="anonymous-login" class="button button-secondary button-wide" type="button">Entrar como leitor anônimo</button>
+                <p id="login-error" class="form-message" role="status"></p>
+            </form>
+        </div>
+        <div class="login-art" aria-label="Árvore de Natal decorada">
+        </div>
+    </section>
+
+    <!-- A aplicação começa escondida; o JavaScript mostra esta área após a entrada. -->
+    <div id="app-view" class="app-view hidden">
+        <header class="topbar">
+            <a class="brand" href="#" data-view="feed" aria-label="Christmas4U início">
+                <span class="brand-mark" aria-hidden="true">✦</span>
+                <span>Christmas<span class="brand-light">4U</span></span>
+            </a>
+            <button id="open-settings" class="profile-trigger" type="button" aria-label="Abrir configurações do perfil">
+                <span id="top-avatar" class="avatar avatar-small"></span>
+                <span id="top-name" class="top-name"></span>
+                <span id="top-role" class="role-badge hidden">DEV</span>
+                <span class="settings-glyph" aria-hidden="true">⚙</span>
+            </button>
+            <button id="exit-reader" class="button button-secondary hidden" type="button">Sair do modo leitor</button>
+        </header>
+
+        <!-- Cada section é uma tela. A navegação inferior troca qual delas fica visível. -->
+        <main class="page-shell">
+            <section id="feed-view" class="page-view">
+                <div class="welcome-row">
+                    <div>
+                        <p class="eyebrow">SEU CANTINHO DE NATAL</p>
+                        <h1>O que está<br class="mobile-break"> acontecendo? <span>🎄</span></h1>
+                    </div>
+                    <button class="button button-primary desktop-post read-only-hidden" type="button" data-action="new-post"><span aria-hidden="true">＋</span> Criar publicação</button>
+                </div>
+                <div class="feed-layout">
+                    <div class="feed-column">
+                        <div id="feed-list" class="feed-list"></div>
+                    </div>
+                    <aside class="side-card">
+                        <div class="side-icon">🎁</div>
+                        <p class="eyebrow">SOBRE O APP</p>
+                        <h2>Compartilhe publicações de Natal.</h2>
+                        <p id="side-description">Crie posts com texto e foto, curta publicações e encontre perfis.</p>
+                        <button class="text-button" type="button" data-view="people">Conheça a comunidade <span aria-hidden="true">→</span></button>
+                    </aside>
+                </div>
+            </section>
+
+            <section id="search-view" class="page-view hidden">
+                <div class="page-heading">
+                    <p class="eyebrow">ENCONTRE INSPIRAÇÃO</p>
+                    <h1>Pesquisar <span>✦</span></h1>
+                    <p>Busque publicações por texto ou por pessoa.</p>
+                </div>
+                <label class="search-box">
+                    <span aria-hidden="true">⌕</span>
+                    <input id="search-input" type="search" placeholder="Experimente “receita”, “árvore”..." aria-label="Pesquisar publicações">
+                </label>
+                <div id="search-results" class="feed-list"></div>
+            </section>
+
+            <section id="people-view" class="page-view hidden">
+                <div class="page-heading">
+                    <p class="eyebrow">GENTE QUE CELEBRA JUNTO</p>
+                    <h1>Comunidade <span>♡</span></h1>
+                    <p>Perfis que já fazem parte do Christmas4U neste navegador.</p>
+                </div>
+                <div id="people-list" class="people-grid"></div>
+            </section>
+
+            <section id="settings-view" class="page-view hidden">
+                <div class="page-heading">
+                    <p class="eyebrow">DO SEU JEITO</p>
+                    <h1>Seu perfil <span>✧</span></h1>
+                    <p>Cuide das informações que aparecem para a comunidade.</p>
+                </div>
+                <form id="profile-form" class="settings-card">
+                    <div class="avatar-editor">
+                        <span id="settings-avatar" class="avatar avatar-large"></span>
+                        <div>
+                            <strong>Sua foto de perfil</strong>
+                            <p>Uma imagem quadrada fica melhor.</p>
+                            <label class="button button-secondary upload-button" for="avatar-file">Escolher imagem</label>
+                            <input id="avatar-file" type="file" accept="image/*" hidden>
+                        </div>
+                    </div>
+                    <label for="profile-name">Nome</label>
+                    <input id="profile-name" type="text" maxlength="32" required>
+                    <label for="profile-bio">Biografia</label>
+                    <textarea id="profile-bio" maxlength="160" rows="3" placeholder="Conte um pouquinho sobre você..."></textarea>
+                    <div class="brightness-row">
+                        <label for="brightness">Brilho da tela</label>
+                        <output id="brightness-value" for="brightness">100%</output>
+                    </div>
+                    <input id="brightness" class="brightness-slider" type="range" min="70" max="120" value="100">
+                    <button class="button button-primary" type="submit">Salvar alterações</button>
+                    <p id="settings-message" class="form-message" role="status"></p>
+                    <div class="settings-links">
+                        <button type="button" class="text-button" data-document="privacy">Política de Privacidade</button>
+                        <button type="button" class="text-button" data-document="terms">Termos de Uso</button>
+                    </div>
+                    <button id="logout-button" class="button button-danger" type="button">Sair da conta <span aria-hidden="true">↗</span></button>
+                </form>
+            </section>
+        </main>
+
+        <!-- Atalhos para o feed, criação de post, perfis e pesquisa. -->
+        <nav class="bottom-nav" aria-label="Navegação principal">
+            <button class="nav-button active" type="button" data-view="feed" aria-label="Início" title="Início"><span aria-hidden="true">⌂</span><small>Início</small></button>
+            <button class="nav-button read-only-hidden" type="button" data-action="new-post" aria-label="Criar publicação" title="Criar publicação"><span class="create-icon" aria-hidden="true">＋</span><small>Postar</small></button>
+            <button class="nav-button" type="button" data-view="people" aria-label="Ver perfis" title="Ver perfis"><span aria-hidden="true">&amp;</span><small>Pessoas</small></button>
+            <button class="nav-button" type="button" data-view="search" aria-label="Pesquisar conteúdo" title="Pesquisar conteúdo"><span aria-hidden="true">···</span><small>Explorar</small></button>
+        </nav>
+    </div>
+
+    <!-- Modal reutilizado para criar publicação e ler os documentos do site. -->
+    <div id="modal-overlay" class="modal-overlay hidden" role="presentation">
+        <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button id="close-modal" class="close-button" type="button" aria-label="Fechar">×</button>
+            <div id="modal-content"></div>
+        </section>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="brightness-overlay" aria-hidden="true"></div>
+
+    <!-- O JavaScript é carregado no fim para que os elementos HTML já existam. -->
+    <script src="main.js"></script>
+</body>
+</html>
